@@ -1,34 +1,32 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, BarChart3, Brain } from "lucide-react";
-import AnimatedCounter from "@/components/AnimatedCounter";
+import { Code2, BarChart3, Target } from "lucide-react";
 
 const highlights = [
   {
     icon: Code2,
     title: "Engineering",
-    description: "Full-stack development with React, Python, Flask & PostgreSQL—building products that matter.",
+    institution: "KJ Somaiya College of Engineering",
+    timeline: "2021 — 2025",
+    description: "B.Tech in Computer Engineering with Honors in Data Science. Full-stack development with React, Python, Flask & PostgreSQL—building products that matter.",
     color: "primary",
   },
   {
     icon: BarChart3,
     title: "Analytics",
-    description: "PGDM specializing in research & analytics—finding the signal in the noise.",
+    institution: "WeSchool, Mumbai",
+    timeline: "2025 — 2027",
+    description: "PGDM specializing in Research & Business Analytics—finding the signal in the noise through advanced statistical modeling and data interpretation.",
     color: "accent",
   },
   {
-    icon: Brain,
-    title: "Strategy",
-    description: "Macroeconomics, business statistics, and turning complex data into clear action.",
+    icon: Target,
+    title: "Marketing",
+    institution: "PGDM Specialization",
+    timeline: "2025 — 2027",
+    description: "Specializing in consumer behavior, brand dynamics, and exploring innovative trends like nostalgia marketing.",
     color: "primary",
   },
-];
-
-const stats = [
-  { value: 10, suffix: "+", label: "Years of Drumming" },
-  { value: 2, suffix: "", label: "Case Competition Wins" },
-  { value: 3, suffix: "+", label: "Major Projects" },
-  { value: 1, suffix: "st", label: "Place — IIM Indore" },
 ];
 
 const About = () => {
@@ -62,22 +60,6 @@ const About = () => {
           the beat in the data and the story in the numbers.
         </motion.p>
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-              className="text-center"
-            >
-              <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-              <p className="text-muted-foreground text-xs font-mono mt-2 tracking-wide uppercase">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Highlight Cards */}
         <div className="grid md:grid-cols-3 gap-6">
           {highlights.map((item, i) => (
@@ -85,16 +67,34 @@ const About = () => {
               key={item.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.5 + i * 0.15 }}
-              className={`glass-card p-6 transition-all duration-300`}
+              transition={{ duration: 0.5, delay: 0.3 + i * 0.15 }}
+              className={`glass-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col`}
             >
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${
-                item.color === "primary" ? "bg-primary/10" : "bg-accent/10"
-              }`}>
-                <item.icon className={`h-5 w-5 ${item.color === "primary" ? "text-primary" : "text-accent"}`} />
+              {/* Header: Icon & Timeline */}
+              <div className="flex items-start justify-between mb-4">
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${item.color === "primary" ? "bg-primary/10" : "bg-accent/10"
+                  }`}>
+                  <item.icon className={`h-5 w-5 ${item.color === "primary" ? "text-primary" : "text-accent"}`} />
+                </div>
+                <span className="text-[10px] font-mono tracking-wider px-2.5 py-1 rounded-full bg-secondary/50 text-muted-foreground border border-white/5 uppercase">
+                  {item.timeline}
+                </span>
               </div>
-              <h3 className="font-display font-semibold text-foreground mb-2">{item.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+
+              {/* Titles & Institution */}
+              <h3 className="font-display font-bold text-foreground text-xl mb-1">{item.title}</h3>
+              <p className={`font-mono text-xs uppercase tracking-wider mb-4 ${item.color === "primary" ? "text-primary/80" : "text-accent/80"
+                }`}>
+                @ {item.institution}
+              </p>
+
+              {/* Divider */}
+              <div className="w-full h-px bg-gradient-to-r from-border/50 to-transparent mb-4" />
+
+              {/* Description */}
+              <p className="text-muted-foreground text-sm leading-relaxed flex-grow">
+                {item.description}
+              </p>
             </motion.div>
           ))}
         </div>
