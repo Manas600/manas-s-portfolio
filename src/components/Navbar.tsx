@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Equalizer from "@/components/Equalizer";
 
 const links = [
   { label: "About", href: "#about" },
@@ -29,11 +30,13 @@ const Navbar = () => {
       }`}
     >
       <div className="container max-w-5xl px-6 flex items-center justify-between h-16">
-        <a href="#hero" className="font-mono font-bold text-foreground text-lg tracking-tight">
-          MH<span className="text-primary">.</span>
+        <a href="#hero" className="flex items-center gap-3">
+          <span className="font-display font-bold text-foreground text-lg tracking-tight">
+            MH<span className="text-primary">.</span>
+          </span>
+          <Equalizer barCount={3} className="h-4 opacity-60" />
         </a>
 
-        {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((l) => (
             <a
@@ -46,17 +49,11 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
+        <button className="md:hidden text-foreground" onClick={() => setOpen(!open)} aria-label="Toggle menu">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {open && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
